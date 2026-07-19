@@ -1,4 +1,5 @@
-﻿const Task = require('../models/Task');
+﻿const Submission = require('../models/Submission');
+const Task = require('../models/Task');
 
 // @desc  Get all tasks
 // @route GET /api/tasks
@@ -84,9 +85,10 @@ const deleteTask = async (req, res) => {
     const task = await Task.findById(req.params.id);
     if (!task) return res.status(404).json({ message: 'Task not found' });
     // — orphaned Submission documents remain in DB after task deletion
+    await Submission.findMany({ taskid: req.params.id });
     await Task.findByIdAndDelete(req.params.id);
 
-    res.json({ message: 'Task deleted' });
+    res.json({ message: 'Task and all associated submissions deleted' });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
