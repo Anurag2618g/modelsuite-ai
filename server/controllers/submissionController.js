@@ -98,6 +98,22 @@ const reviewSubmission = async (req, res) => {
     }
     // — task stays 'Submitted' even after the submission is Approved/Rejected
     // Proper flow: also update Task.status to 'Approved'/'Rejected'
+    if (reviewStatus === 'Approved') {
+      await Task.findByIdAndUpdate(
+        submission.taskId,
+        {
+          status: 'Approved'
+        }
+      );
+    }
+    if (reviewStatus === 'Rejected') {
+      await Task.findByIdAndUpdate(
+        submission.taskId,
+        {
+          status: 'Rejected'
+        }
+      );
+    }
 
     res.json(submission);
   } catch (error) {
