@@ -12,24 +12,22 @@ const submitTask = async (req, res) => {
     // — any authenticated user can submit for any task
     // — a talent can "submit" an Open or Approved task
 
-    // Build the file URL from multer's saved file
-    // with a different PORT or base URL
-    const fileUrl = req.file
-      ? `http://localhost:5000/uploads/${req.file.filename}`
-      : req.body.fileUrl || null;
-    // — no audit trail of re-submissions
+    // Build file URL array from multer's saved files
+    const fileUrls = (req.files || []).map(
+      (f) => `http://localhost:5000/uploads/${f.filename}`
+    );
+
     let submission = await Submission.findOne({ taskId, talentId: req.user._id });
 
     if (submission) {
-      // Overwrite: update in place
-      submission.fileUrl = fileUrl;
+      submission.fileUrls = fileUrls;
       submission.notes = notes;
       await submission.save();
     } else {
       submission = await Submission.create({
         taskId,
         talentId: req.user._id,
-        fileUrl,
+        fileUrls,
         notes,
       });
     }

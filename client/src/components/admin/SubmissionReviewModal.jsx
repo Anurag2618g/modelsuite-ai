@@ -83,19 +83,24 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
             )}
           </div>
 
-          {/* File */}
+          {/* Files */}
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.5px] text-text-faint mb-2">Submitted File</p>
-            {submission.fileUrl ? (
-              <a href={submission.fileUrl} target="_blank" rel="noreferrer"
-                className="flex items-center gap-2.5 text-[13px] text-primary font-medium hover:text-secondary transition-colors">
-                <span className="text-base">📎</span>
-                
-                <span className="underline underline-offset-2 truncate">{submission.fileUrl}</span>
-                <span className="text-text-faint text-[11px] shrink-0">↗ open</span>
-              </a>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.5px] text-text-faint mb-2">Submitted Files</p>
+            {submission.fileUrls && submission.fileUrls.length > 0 ? (
+              <ul className="flex flex-col gap-2">
+                {submission.fileUrls.map((url) => (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noreferrer"
+                      className="flex items-center gap-2.5 text-[13px] text-primary font-medium hover:text-secondary transition-colors">
+                      <span className="text-base">📎</span>
+                      <span className="underline underline-offset-2 truncate">{url}</span>
+                      <span className="text-text-faint text-[11px] shrink-0">↗ open</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             ) : (
-              <p className="text-[13px] text-text-faint italic">No file attached.</p>
+              <p className="text-[13px] text-text-faint italic">No files attached.</p>
             )}
           </div>
 
