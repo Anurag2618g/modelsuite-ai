@@ -1,6 +1,8 @@
 ﻿const User = require('../models/User');
+const BlockedToken = require('../models/BlockedToken');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+
 const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: '7d' });
 };
@@ -22,7 +24,8 @@ const registerUser = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role,    });
+      role,
+    });
 
     res.status(201).json({
       _id: user._id,
@@ -62,4 +65,29 @@ const loginUser = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser };
+// @desc  Logout user — invalidates the token server-side
+// @route POST /api/auth/logout
+// @access Private
+const logoutUser = async (req, res) => {
+  try {
+    const token = req.headers.authorization?.split(' ')[1];
+    if (!token) {
+      return res.status(400).json({ message: 'No token provided' });
+    }
+    const decoded = jwt.decode(token);
+    if (!decoded?.exp) {
+      return res.status(400).json({ message: 'Invalid token' });
+    }
+    const expiresAt = new Date(decoded.exp * 1000);
+    await BlockedToken.updateOne(
+      { token },
+      { token, expiresAt },
+      { upsert: true }
+    );
+    res.json({ message: 'Logged out successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { registerUser, loginUser, logoutUser };

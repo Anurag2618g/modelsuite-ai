@@ -1,4 +1,5 @@
 ﻿import { createContext, useContext, useState } from 'react';
+import { logoutAPI } from '../api/auth';
 
 const AuthContext = createContext(null);
 
@@ -14,9 +15,14 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
   };
 
-  const logout = () => {
-    localStorage.removeItem('user');
-    setUser(null);
+  const logout = async () => {
+    try {
+      await logoutAPI();
+    } catch {
+    } finally {
+      localStorage.removeItem('user');
+      setUser(null);
+    }
   };
 
   return (
