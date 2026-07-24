@@ -54,9 +54,9 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
 
   if (tasks.length === 0) {
     return (
-      <div className="py-20 text-center" style={{ color: 'rgba(255,255,255,0.3)', fontSize: '14px' }}>
+      <div className="py-20 text-center text-slate-400 dark:text-white/30 text-[14px]">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2"
-          style={{ margin: '0 auto 12px', opacity: 0.3 }} strokeLinecap="round" strokeLinejoin="round">
+          className="mx-auto mb-3 opacity-30" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="3"/>
           <path d="M9 12h6M9 8h6M9 16h4"/>
         </svg>
@@ -86,12 +86,11 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
 
               {/* Title + description */}
               <td className="table-td" style={{ maxWidth: '260px' }}>
-                <span className="block font-semibold truncate"
-                  style={{ color: '#E5E2E1', fontFamily: 'Inter, sans-serif', marginBottom: '2px' }}>
+                <span className="block font-semibold truncate text-slate-900 dark:text-slate-100 mb-0.5">
                   {task.title || '—'}
                 </span>
                 {task.description && (
-                  <span className="block truncate" style={{ color: '#4B5563', fontSize: '12px', maxWidth: '240px' }}>
+                  <span className="block truncate text-[12px] text-slate-500 dark:text-slate-500" style={{ maxWidth: '240px' }}>
                     {task.description}
                   </span>
                 )}
@@ -114,24 +113,23 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
                       style={{
                         width: '26px', height: '26px', borderRadius: '50%',
                         background: getAvatarGradient(task.assignedTo.name || ''),
-                        fontFamily: 'Inter, sans-serif',
                       }}>
                       {task.assignedTo.name?.[0]?.toUpperCase()}
                     </div>
-                    <span style={{ color: '#E5E2E1' }}>{task.assignedTo.name}</span>
+                    <span className="text-slate-700 dark:text-slate-300">{task.assignedTo.name}</span>
                   </div>
                 ) : (
-                  <span style={{ color: '#4B5563', fontSize: '13px' }}>Unassigned</span>
+                  <span className="text-[13px] text-slate-400 dark:text-slate-600">Unassigned</span>
                 )}
               </td>
 
               {/* Due date */}
-              <td className="table-td" style={{ color: '#6B7280', whiteSpace: 'nowrap' }}>
+              <td className="table-td text-slate-600 dark:text-slate-400" style={{ whiteSpace: 'nowrap' }}>
                 {fmtDate(task.dueDate)}
               </td>
 
               {/* Created */}
-              <td className="table-td" style={{ color: '#4B5563', whiteSpace: 'nowrap', fontSize: '12.5px' }}>
+              <td className="table-td text-[12.5px] text-slate-500 dark:text-slate-500" style={{ whiteSpace: 'nowrap' }}>
                 {fmtDate(task.createdAt)}
               </td>
 

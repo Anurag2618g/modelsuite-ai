@@ -47,10 +47,10 @@ const AdminDashboard = () => {
   };
 
   const statCards = [
-    { label: 'Total Tasks', value: stats.total,     colorClass: 'stat-card-default', valueColor: '#E5E2E1' },
-    { label: 'Open',        value: stats.open,      colorClass: 'stat-card-blue',    valueColor: '#60A5FA' },
-    { label: 'Submitted',   value: stats.submitted, colorClass: 'stat-card-info',    valueColor: '#60A5FA' },
-    { label: 'Approved',    value: stats.approved,  colorClass: 'stat-card-green',   valueColor: '#34D399' },
+    { label: 'Total Tasks', value: stats.total,     colorClass: 'stat-card-default', valueColor: 'text-slate-900 dark:text-slate-100'  },
+    { label: 'Open',        value: stats.open,      colorClass: 'stat-card-blue',    valueColor: 'text-blue-600 dark:text-blue-400'    },
+    { label: 'Submitted',   value: stats.submitted, colorClass: 'stat-card-info',    valueColor: 'text-blue-600 dark:text-blue-400'    },
+    { label: 'Approved',    value: stats.approved,  colorClass: 'stat-card-green',   valueColor: 'text-emerald-600 dark:text-emerald-400' },
   ];
 
   /* Filter tasks */
@@ -63,7 +63,7 @@ const AdminDashboard = () => {
   });
 
   return (
-    <div className="flex min-h-screen" style={{ background: '#050505' }}>
+    <div className="flex min-h-screen bg-slate-50 dark:bg-[#050505] transition-colors duration-300">
       <Sidebar />
 
       <main className="ml-[240px] flex-1 px-8 py-8" style={{ maxWidth: 'calc(100vw - 240px)' }}>
@@ -71,11 +71,10 @@ const AdminDashboard = () => {
         {/* Page header */}
         <div className="flex items-center justify-between mb-7 page-section">
           <div>
-            <h1 className="font-display text-[22px] font-semibold tracking-tight"
-              style={{ color: '#F0F0F0', fontFamily: 'Poppins, sans-serif' }}>
+            <h1 className="font-display text-[22px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Task Management
             </h1>
-            <p className="mt-0.5 text-[13px]" style={{ color: '#6B7280' }}>
+            <p className="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">
               Create, assign, and track all tasks across your talent pool.
             </p>
           </div>
@@ -92,12 +91,10 @@ const AdminDashboard = () => {
         <div className="grid grid-cols-4 gap-4 mb-6 page-section">
           {statCards.map(({ label, value, colorClass, valueColor }) => (
             <div key={label} className={`stat-card ${colorClass}`}>
-              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.08em] mb-3"
-                style={{ color: '#4B5563', fontFamily: 'Inter, sans-serif' }}>
+              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.08em] mb-3 text-slate-500 dark:text-slate-400">
                 {label}
               </span>
-              <span className="block text-[32px] font-bold leading-none"
-                style={{ color: valueColor, fontFamily: 'Poppins, sans-serif' }}>
+              <span className={`block text-[32px] font-bold leading-none ${valueColor}`}>
                 {value}
               </span>
             </div>
@@ -109,17 +106,10 @@ const AdminDashboard = () => {
           {/* Table toolbar */}
           <div className="table-header-bar">
             <div className="flex items-center gap-2">
-              <h2 className="text-[15px] font-semibold"
-                style={{ color: '#E5E2E1', fontFamily: 'Poppins, sans-serif' }}>
+              <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
                 All Tasks
               </h2>
-              <span className="text-[11px] px-2 py-0.5 rounded-full"
-                style={{
-                  background: 'rgba(255,255,255,0.06)',
-                  color: '#6B7280',
-                  border: '1px solid rgba(255,255,255,0.09)',
-                  fontFamily: 'Inter, sans-serif',
-                }}>
+              <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.09]">
                 {filteredTasks.length} {filteredTasks.length === 1 ? 'task' : 'tasks'}
               </span>
             </div>
@@ -127,7 +117,7 @@ const AdminDashboard = () => {
             <div className="flex items-center gap-2.5 flex-wrap">
               {/* Search */}
               <div className="relative">
-                <span className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: '#4B5563' }}>
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">
                   <IconSearch />
                 </span>
                 <input

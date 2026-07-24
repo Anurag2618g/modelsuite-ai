@@ -28,55 +28,55 @@ const SubmissionsPage = () => {
   const approved = submissions.filter((s) => s.reviewStatus === 'Approved').length;
   const rejected = submissions.filter((s) => s.reviewStatus === 'Rejected').length;
 
-  const thCls = 'text-left px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.7px] text-text-faint border-b border-border whitespace-nowrap';
-  const tdCls = 'px-5 py-4 border-b border-border align-middle';
+  const thCls = 'text-left px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.7px] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-border whitespace-nowrap';
+  const tdCls = 'px-5 py-4 border-b border-slate-100 dark:border-border align-middle';
 
   return (
-    <div className="flex min-h-screen bg-bg-dark">
+    <div className="flex min-h-screen bg-slate-50 dark:bg-[#050505] transition-colors duration-300">
       <Sidebar />
 
       <main className="ml-60 flex-1 px-10 py-9">
 
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-[26px] font-bold tracking-tight text-text-primary">Submissions</h1>
-          <p className="mt-1 text-sm text-text-muted">Review talent submissions and approve or reject them.</p>
+          <h1 className="text-[26px] font-bold tracking-tight text-slate-900 dark:text-slate-100">Submissions</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Review talent submissions and approve or reject them.</p>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-4 gap-4 mb-7">
           {[
-            { label: 'Total',    value: submissions.length, color: 'text-text-primary' },
-            { label: 'Pending',  value: pending,            color: 'text-info'         },
-            { label: 'Approved', value: approved,           color: 'text-success'      },
-            { label: 'Rejected', value: rejected,           color: 'text-danger'       },
+            { label: 'Total',    value: submissions.length, color: 'text-slate-900 dark:text-slate-100' },
+            { label: 'Pending',  value: pending,            color: 'text-blue-600 dark:text-blue-400'   },
+            { label: 'Approved', value: approved,           color: 'text-emerald-600 dark:text-emerald-400' },
+            { label: 'Rejected', value: rejected,           color: 'text-red-600 dark:text-red-400'     },
           ].map(({ label, value, color }) => (
-            <div key={label} className="bg-bg-card border border-border rounded-xl px-6 py-5 flex flex-col gap-2 hover:border-border-light transition-colors">
-              <span className="text-[12px] font-medium text-text-muted uppercase tracking-[0.6px]">{label}</span>
+            <div key={label} className="bg-white dark:bg-bg-card border border-slate-200 dark:border-border rounded-xl px-6 py-5 flex flex-col gap-2 hover:border-slate-300 dark:hover:border-border-light transition-colors">
+              <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-[0.6px]">{label}</span>
               <span className={`text-[32px] font-bold tracking-tight ${color}`}>{value}</span>
             </div>
           ))}
         </div>
 
         {/* Table */}
-        <div className="bg-bg-card border border-border rounded-xl overflow-hidden">
-          <div className="flex items-center justify-between px-6 py-5 border-b border-border">
-            <h2 className="text-[16px] font-semibold text-text-primary">All Submissions</h2>
+        <div className="bg-white dark:bg-bg-card border border-slate-200 dark:border-border rounded-xl overflow-hidden">
+          <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-border">
+            <h2 className="text-[16px] font-semibold text-slate-900 dark:text-slate-100">All Submissions</h2>
             
-            <span className="text-[12px] text-text-faint bg-bg-input border border-border px-2.5 py-1 rounded-full">
+            <span className="text-[12px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-bg-input border border-slate-200 dark:border-border px-2.5 py-1 rounded-full">
               {submissions.length} total
             </span>
           </div>
 
           {submissions.length === 0 ? (
-            <div className="py-16 text-center text-text-faint text-[15px]">
+            <div className="py-16 text-center text-slate-400 dark:text-slate-500 text-[15px]">
               No submissions yet — talents will submit here.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr className="bg-bg-surface">
+                  <tr className="bg-slate-50 dark:bg-bg-surface">
                     <th className={thCls}>Task</th>
                     <th className={thCls}>Talent</th>
                     <th className={thCls}>Notes</th>
@@ -89,11 +89,11 @@ const SubmissionsPage = () => {
                 </thead>
                 <tbody>
                   {submissions.map((sub) => (
-                    <tr key={sub._id} className="border-b border-border last:border-0 hover:bg-bg-hover transition-colors">
+                    <tr key={sub._id} className="border-b border-slate-100 dark:border-border last:border-0 hover:bg-slate-50 dark:hover:bg-bg-hover transition-colors">
 
                       {/* Task */}
                       <td className={`${tdCls} max-w-[180px]`}>
-                        <span className="block font-medium text-text-primary truncate">
+                        <span className="block font-medium text-slate-900 dark:text-slate-100 truncate">
                           {sub.taskId?.title || '—'}
                         </span>
                       </td>
@@ -104,15 +104,15 @@ const SubmissionsPage = () => {
                           <div className="w-[26px] h-[26px] rounded-full avatar-talent flex items-center justify-center text-[11px] font-bold text-white shrink-0">
                             {sub.talentId?.name?.[0] ?? '?'}
                           </div>
-                          <span className="text-text-primary">{sub.talentId?.name || '—'}</span>
+                          <span className="text-slate-900 dark:text-slate-100">{sub.talentId?.name || '—'}</span>
                         </div>
                       </td>
 
                       {/* Notes — truncated, no tooltip */}
                       
                       <td className={`${tdCls} max-w-[200px]`}>
-                        <span className="block text-text-muted truncate text-[13px]">
-                          {sub.notes || <span className="italic text-text-faint">No notes</span>}
+                        <span className="block text-slate-600 dark:text-slate-400 truncate text-[13px]">
+                          {sub.notes || <span className="italic text-slate-400 dark:text-slate-500">No notes</span>}
                         </span>
                       </td>
 
@@ -124,12 +124,12 @@ const SubmissionsPage = () => {
                             View ↗
                           </a>
                         ) : (
-                          <span className="text-text-faint text-[13px] italic">None</span>
+                          <span className="text-slate-400 dark:text-slate-500 text-[13px] italic">None</span>
                         )}
                       </td>
 
                       {/* Submitted at — raw ISO */}
-                      <td className={`${tdCls} text-text-muted text-[13px] whitespace-nowrap`}>
+                      <td className={`${tdCls} text-slate-600 dark:text-slate-400 text-[13px] whitespace-nowrap`}>
                         {sub.createdAt}
                       </td>
 

@@ -19,6 +19,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await logoutAPI();
     } catch {
+      /* ignore error */
     } finally {
       localStorage.removeItem('user');
       setUser(null);
@@ -31,5 +32,5 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
-
+// eslint-disable-next-line react-refresh/only-export-components -- co-locating the hook with its provider is a standard Context pattern
 export const useAuth = () => useContext(AuthContext);

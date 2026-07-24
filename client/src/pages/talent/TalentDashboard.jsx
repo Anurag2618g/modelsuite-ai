@@ -28,7 +28,7 @@ const TalentDashboard = () => {
   const handleRefresh = () => { loadAvailable(); loadMyTasks(); };
 
   return (
-    <div className="flex min-h-screen" style={{ background: '#050505' }}>
+    <div className="flex min-h-screen bg-[#050505] dark:bg-[#050505] [html:not(.dark)_&]:bg-slate-50 transition-colors duration-300">
       <TalentSidebar />
 
       <main className="ml-[220px] flex-1 px-8 py-8" style={{ maxWidth: 'calc(100vw - 220px)' }}>

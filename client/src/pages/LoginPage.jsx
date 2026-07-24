@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import API from '../api/axios';
+import ThemeToggle from '../components/ThemeToggle';
 
 const Logo = () => (
   <img src="/modelsuite-talents.png" alt="ModelSuite Talents Logo" className="w-80 h-auto object-contain mx-auto block hover:scale-105 transition-transform duration-300" />
 );
 
-const inputCls = 'w-full bg-bg-input border border-border rounded-[10px] px-4 py-3 text-[15px] text-text-primary outline-none placeholder:text-[#4e4a6e] focus:border-primary focus:ring-[3px] focus:ring-primary/20 transition-all duration-200 font-sans hover:border-border-light';
-const labelCls = 'text-[11px] font-semibold uppercase tracking-[0.6px] text-text-muted group-focus-within:text-primary transition-colors duration-200';
+const inputCls = 'w-full bg-slate-50 dark:bg-[rgba(255,255,255,0.05)] border border-slate-300 dark:border-[rgba(255,255,255,0.07)] rounded-[10px] px-4 py-3 text-[15px] text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-400 dark:placeholder:text-[#4e4a6e] focus:border-primary focus:ring-[3px] focus:ring-primary/20 transition-all duration-200 font-sans hover:border-slate-400 dark:hover:border-[rgba(255,255,255,0.15)]';
+const labelCls = 'text-[11px] font-semibold uppercase tracking-[0.6px] text-slate-600 dark:text-slate-400 group-focus-within:text-primary transition-colors duration-200';
 
 const IconEye = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,14 +47,17 @@ const LoginPage = () => {
   return (
     <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[480px_1fr]">
       {/* ── Left: Form panel ── */}
-      <div className="relative flex flex-col justify-center px-14 py-16 bg-bg-card border-r border-border overflow-hidden sidebar-glow animate-fade-in">
+      <div className="relative flex flex-col justify-center px-14 py-16 bg-white dark:bg-[#0D0D0D] border-r border-slate-200 dark:border-[rgba(255,255,255,0.07)] overflow-hidden sidebar-glow animate-fade-in transition-colors duration-300">
+        <div className="absolute top-4 right-4 z-50">
+          <ThemeToggle />
+        </div>
         <div className="mb-10 relative z-10 animate-fade-slide" style={{ filter: 'drop-shadow(0 4px 16px rgba(59,130,246,0.3))', animationDelay: '0.1s', animationFillMode: 'both' }}>
           <Logo id="login-grad" />
         </div>
 
         <div className="mb-10 text-center relative z-10 animate-fade-slide" style={{ animationDelay: '0.15s', animationFillMode: 'both' }}>
-          <h1 className="text-[26px] font-bold tracking-tight text-text-primary mb-1.5">Assessment Portal</h1>
-          <p className="text-sm text-text-muted">Sign in to view assignments</p>
+          <h1 className="text-[26px] font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-1.5">Assessment Portal</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Sign in to view assignments</p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5 relative z-10 animate-fade-slide" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
@@ -73,7 +77,7 @@ const LoginPage = () => {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute inset-y-0 right-0 flex items-center justify-center w-11 text-text-muted hover:text-text-primary transition-colors duration-200">
+                className="absolute inset-y-0 right-0 flex items-center justify-center w-11 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200">
                 {showPassword ? <IconEyeOff /> : <IconEye />}
               </button>
             </div>
@@ -85,9 +89,9 @@ const LoginPage = () => {
           </button>
         </form>
 
-        <p className="mt-7 text-sm text-text-muted text-center relative z-10 animate-fade-slide" style={{ animationDelay: '0.25s', animationFillMode: 'both' }}>
+        <p className="mt-7 text-sm text-slate-500 dark:text-slate-400 text-center relative z-10 animate-fade-slide" style={{ animationDelay: '0.25s', animationFillMode: 'both' }}>
           New candidate?{' '}
-          <Link to="/register" className="text-primary font-medium hover:text-white hover:underline transition-all duration-200">
+          <Link to="/register" className="text-primary font-medium hover:underline transition-all duration-200">
             Setup your profile
           </Link>
         </p>

@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ─────────────────────────────────────────
    Tailwind v4 Theme — ModelSuite Talents Design System V2
 ───────────────────────────────────────── */
@@ -45,6 +47,13 @@ body {
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode body override */
+html:not(.dark) body {
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 /* ─────────────────────────────────────────
@@ -476,4 +485,85 @@ input, select, textarea {
 .logout-btn:hover {
   color: #EF4444;
   background: rgba(239,68,68,0.1);
+}
+
+/* ─────────────────────────────────────────
+   Light Mode Overrides
+   Applied when .dark is NOT on <html>
+───────────────────────────────────────── */
+html:not(.dark) .nav-item {
+  color: #475569;
+}
+html:not(.dark) .nav-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f172a;
+}
+html:not(.dark) .nav-active {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #2563EB !important;
+}
+html:not(.dark) .sidebar-divider {
+  background: rgba(0, 0, 0, 0.08);
+}
+html:not(.dark) .stat-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+html:not(.dark) .stat-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+html:not(.dark) .tasks-container {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+html:not(.dark) .table-th {
+  background: #f8fafc;
+  color: #64748b;
+}
+html:not(.dark) .table-td {
+  border-color: #f1f5f9;
+}
+html:not(.dark) .table-row:hover {
+  background: rgba(59, 130, 246, 0.04);
+}
+html:not(.dark) .search-input-glass {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+html:not(.dark) .search-input-glass::placeholder {
+  color: #94a3b8;
+}
+html:not(.dark) .search-input-glass:focus {
+  border-color: rgba(59,130,246,0.5);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+html:not(.dark) .task-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+html:not(.dark) .task-card:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+html:not(.dark) .logout-btn {
+  color: #64748b;
+}
+html:not(.dark) .logout-btn:hover {
+  color: #ef4444;
+  background: rgba(239,68,68,0.08);
+}
+html:not(.dark) .table-header-bar {
+  border-color: #e2e8f0;
+}
+html:not(.dark) .status-badge-Open {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+/* Sidebar light mode background */
+html:not(.dark) aside {
+  background: #1e293b !important;
 }

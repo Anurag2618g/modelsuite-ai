@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import ThemeToggle from '../ThemeToggle';
 
 /* ── Clean SVG line-art icons (no emojis, no AI icons) ── */
 const IconDashboard = () => (
@@ -52,8 +53,7 @@ const Sidebar = () => {
   const location  = useLocation();
 
   return (
-    <aside className="fixed inset-y-0 left-0 w-[240px] flex flex-col z-50"
-      style={{ background: '#0D0D0D' }}>
+    <aside className="fixed inset-y-0 left-0 w-[240px] flex flex-col z-50 bg-[#0D0D0D] dark:bg-[#0D0D0D] transition-colors duration-300">
 
       {/* Brand */}
       <div className="flex items-center justify-center px-5 py-6">
@@ -105,6 +105,7 @@ const Sidebar = () => {
             className="logout-btn">
             <IconLogout />
           </button>
+          <ThemeToggle />
         </div>
       </div>
     </aside>
